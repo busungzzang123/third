@@ -35,7 +35,13 @@ if uploaded_file:
 monthly_pay = wage * total_hours
 total_pay = monthly_pay + holiday_pay
 
+# 3.3% 원천징수 세금 공제
+tax = total_pay * 0.033
+net_pay = total_pay - tax
+
 st.write(f"총 근무시간: {total_hours:.2f}시간")
 st.write(f"월급: {monthly_pay:,.0f}원")
 st.write(f"주휴수당: {holiday_pay:,.0f}원")
 st.write(f"총 지급액: {total_pay:,.0f}원")
+st.write(f"세금(3.3%): -{tax:,.0f}원")
+st.write(f"**실수령액: {net_pay:,.0f}원**")
